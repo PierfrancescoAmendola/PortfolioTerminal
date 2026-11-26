@@ -13,8 +13,18 @@
     "extra": "Napoli · Università degli Studi di Napoli Federico II"
   },
   "links": [
-    { "label": "Email", "url": "mailto:checcofran717@gmail.com" },
-    { "label": "GitHub", "url": "https://github.com/PierfrancescoAmendola" }
+    {
+      "label": "Email",
+      "url": "mailto:checcofran717@gmail.com"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/PierfrancescoAmendola"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/pierfrancesco-amendola-0952a729a/"
+    }
   ],
   "work": [
     {
@@ -47,7 +57,11 @@
       "desc": "Tracker delle scadenze alimentari per iOS e Android.",
       "long": "FreshCheck ti avvisa prima che il cibo scada. Funziona tutto in locale, senza account. La versione Pro legge la data di scadenza da una foto con OCR sul dispositivo e mostra statistiche su risparmio e spreco.",
       "shots": [],
-      "stack": ["TypeScript", "React Native", "Expo"],
+      "stack": [
+        "TypeScript",
+        "React Native",
+        "Expo"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/FreshCheck"
     },
     {
@@ -56,7 +70,11 @@
       "desc": "Tieni traccia della carriera universitaria e simula il voto di laurea.",
       "long": "UniStats raccoglie esami e voti, calcola media e statistiche e simula il voto di laurea. Nata come app SwiftUI nativa, riscritta in Expo per iOS e Android.",
       "shots": [],
-      "stack": ["TypeScript", "React Native", "Expo"],
+      "stack": [
+        "TypeScript",
+        "React Native",
+        "Expo"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/UniStats"
     },
     {
@@ -65,7 +83,11 @@
       "desc": "Pulizia profonda del Mac: cache, file grandi, disinstallazione app.",
       "long": "App macOS per liberare spazio: pulizia rapida gratuita, profili sviluppatore e massimo, ricerca file grandi, disinstallazione completa delle app, widget e monitor del desktop.",
       "shots": [],
-      "stack": ["Swift", "SwiftUI", "macOS"],
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "macOS"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/MacDeepClean"
     },
     {
@@ -74,7 +96,12 @@
       "desc": "Portfolio dello studio Abakode: sfera 3D di progetti guidata dallo scroll.",
       "long": "Intro a iride, salto nell'iperspazio e una sfera 3D di card di progetti, tutto guidato dallo scroll.",
       "shots": [],
-      "stack": ["TypeScript", "React", "Three.js", "GSAP"],
+      "stack": [
+        "TypeScript",
+        "React",
+        "Three.js",
+        "GSAP"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/abakode"
     },
     {
@@ -83,7 +110,11 @@
       "desc": "Un linguaggio di programmazione bilingue italiano/inglese, fatto da zero.",
       "long": "Parser, interprete, type checker, esempi e documentazione. Supporta array, funzioni e blocchi bash, pensato per imparare a programmare in modo pratico.",
       "shots": [],
-      "stack": ["Python", "Interpreti", "Type checking"],
+      "stack": [
+        "Python",
+        "Interpreti",
+        "Type checking"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/Linguaggio_DualCode_PACode"
     },
     {
@@ -92,7 +123,10 @@
       "desc": "Diagnostica del Mac in tempo reale dalla barra dei menu.",
       "long": "Gira in background e con un clic nella barra dei menu mostra i dati del Mac in tempo reale.",
       "shots": [],
-      "stack": ["Swift", "macOS"],
+      "stack": [
+        "Swift",
+        "macOS"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/MacPulse"
     },
     {
@@ -102,7 +136,12 @@
       "long": "Progetto di Ingegneria del Software: microservizi Spring Boot, frontend Java Swing, autenticazione JWT e database PostgreSQL.",
       "more": true,
       "shots": [],
-      "stack": ["Java", "Spring Boot", "PostgreSQL", "JWT"],
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "JWT"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/Progetto-Ingeneria-del-Software"
     },
     {
@@ -112,7 +151,10 @@
       "long": "Progetto di Tecnologie Web: sfide sulle espressioni regolari tra più utenti.",
       "more": true,
       "shots": [],
-      "stack": ["JavaScript", "Angular"],
+      "stack": [
+        "JavaScript",
+        "Angular"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/Progetto-TecWeb-Angular"
     },
     {
@@ -121,7 +163,10 @@
       "desc": "Gioco arcade veloce per iOS con SpriteKit.",
       "more": true,
       "shots": [],
-      "stack": ["Swift", "SpriteKit"],
+      "stack": [
+        "Swift",
+        "SpriteKit"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/CyberOrbit"
     },
     {
@@ -130,7 +175,10 @@
       "desc": "Processi, thread, IPC, semafori, memoria e I/O in C.",
       "more": true,
       "shots": [],
-      "stack": ["C", "POSIX"],
+      "stack": [
+        "C",
+        "POSIX"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/Progetto-Laboratorio-di-Sistemi-Operatovi"
     },
     {
@@ -139,7 +187,9 @@
       "desc": "App desktop Java per il corso di Programmazione a Oggetti.",
       "more": true,
       "shots": [],
-      "stack": ["Java"],
+      "stack": [
+        "Java"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/FoodLab-Object-Orientation-Project-2024-2025-UNINA"
     },
     {
@@ -148,20 +198,44 @@
       "desc": "Simulazione interattiva di particelle, forze e movimento.",
       "more": true,
       "shots": [],
-      "stack": ["JavaScript", "Canvas"],
+      "stack": [
+        "JavaScript",
+        "Canvas"
+      ],
       "url": "https://github.com/PierfrancescoAmendola/ParticleSimulator"
     }
   ],
   "talks": [],
   "wallRepos": [
-    ["PierfrancescoAmendola/FreshCheck", 2],
-    ["PierfrancescoAmendola/UniStats", 2],
-    ["PierfrancescoAmendola/Linguaggio_DualCode_PACode", 2],
-    ["PierfrancescoAmendola/MacPulse", 2],
-    ["PierfrancescoAmendola/Progetto-Laboratorio-di-Sistemi-Operatovi", 2]
+    [
+      "PierfrancescoAmendola/FreshCheck",
+      2
+    ],
+    [
+      "PierfrancescoAmendola/UniStats",
+      2
+    ],
+    [
+      "PierfrancescoAmendola/Linguaggio_DualCode_PACode",
+      2
+    ],
+    [
+      "PierfrancescoAmendola/MacPulse",
+      2
+    ],
+    [
+      "PierfrancescoAmendola/Progetto-Laboratorio-di-Sistemi-Operatovi",
+      2
+    ]
   ],
   "siteStack": [
-    { "name": "Vanilla JS", "via": "frontend senza build" },
-    { "name": "Canvas 2D", "via": "intro + calendario contributi" }
+    {
+      "name": "Vanilla JS",
+      "via": "frontend senza build"
+    },
+    {
+      "name": "Canvas 2D",
+      "via": "intro + calendario contributi"
+    }
   ]
 }

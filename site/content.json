@@ -1,6 +1,6 @@
 {
  "owner": "PierfrancescoAmendola",
- "fetchedAt": "2026-11-26T15:46:11.925Z",
+ "fetchedAt": "2026-11-26T15:48:27.526Z",
  "about": {
   "repo": "PierfrancescoAmendola",
   "lines": [
@@ -10,7 +10,8 @@
    "",
    "Napoli · Università degli Studi di Napoli Federico II",
    "",
-   "[GitHub](https://github.com/PierfrancescoAmendola)"
+   "[GitHub](https://github.com/PierfrancescoAmendola)",
+   "[LinkedIn](https://www.linkedin.com/in/pierfrancesco-amendola-0952a729a/)"
   ]
  },
  "projects": [
@@ -830,6 +831,10 @@
   {
    "label": "GitHub",
    "url": "https://github.com/PierfrancescoAmendola"
+  },
+  {
+   "label": "LinkedIn",
+   "url": "https://www.linkedin.com/in/pierfrancesco-amendola-0952a729a/"
   }
  ],
  "more": [
