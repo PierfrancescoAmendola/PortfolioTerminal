@@ -1,0 +1,316 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import * as SplashScreen from 'expo-splash-screen';
+import { useFonts } from 'expo-font';
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_600SemiBold_Italic,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+} from '@expo-google-fonts/plus-jakarta-sans';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ThemeProvider, useTheme } from './src/contexts/ThemeContext';
+import { LanguageProvider, useLanguage } from './src/contexts/LanguageContext';
+import { PremiumProvider } from './src/contexts/PremiumContext';
+import { PantryProvider, usePantry } from './src/contexts/PantryContext';
+import { OnboardingContext } from './src/contexts/OnboardingContext';
+import { RootNavigator } from './src/navigation/RootNavigator';
+import { OnboardingScreen } from './src/screens/OnboardingScreen';
+import { LaunchAnimation } from './src/components/LaunchAnimation';
+import { KeyboardDismissRoot } from './src/components/KeyboardDismissRoot';
+import { DevShotHook } from './src/components/DevShotHook';
+import { getHasSeenOnboarding, setHasSeenOnboarding } from './src/utils/storage';
+import { detectLanguage, translate } from './src/i18n';
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
+class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { error: string | null }> {
+  state = { error: null as string | null };
+  static getDerivedStateFromError(error: unknown) {
+    return { error: String(error) };
+  }
+  componentDidCatch(error: unknown, info: unknown) {
+    console.error('Uncaught error', error, info);
+  }
+  render() {
+    if (this.state.error) {
+      const lang = detectLanguage();
+      return (
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: '#F4F6FB' }}>
+          <Text style={{ fontSize: 20, fontWeight: '700', marginBottom: 8, color: '#111827' }}>{translate(lang, 'error')}</Text>
+          <Text style={{ textAlign: 'center', marginBottom: 20, color: '#3B4456' }}>{this.state.error}</Text>
+          <Pressable style={{ padding: 14, backgroundColor: '#10B26C', borderRadius: 999, paddingHorizontal: 24 }} onPress={() => this.setState({ error: null })}>
+            <Text style={{ color: '#FFFFFF', fontWeight: '700' }}>{translate(lang, 'retry')}</Text>
+          </Pressable>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
+function Shell({ fontsReady }: { fontsReady: boolean }) {
+  const { isDark, colors } = useTheme();
+  const { ready: languageReady } = useLanguage();
+  const { loaded } = usePantry();
+  const [onboarding, setOnboarding] = useState<boolean | null>(null);
+  const [intro, setIntro] = useState(true);
+  const endIntro = useCallback(() => setIntro(false), []);
+  useEffect(() => {
+    getHasSeenOnboarding().then((seen) => setOnboarding(!seen));
+  }, []);
+  const ready = fontsReady && languageReady && loaded && onboarding !== null;
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync().catch(() => undefined);
+  }, [ready]);
+  // Never leave users on the splash screen if something hangs
+  useEffect(() => {
+    const h = setTimeout(() => SplashScreen.hideAsync().catch(() => undefined), 5000);
+    return () => clearTimeout(h);
+// FreshCheck site: language switch, scroll reveals and the small looping demos.
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Language (initial value is set inline in <head> to avoid a flash)
+  var buttons = document.querySelectorAll('.lang button');
+  function setLang(lang) {
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === lang)); });
+    try { localStorage.setItem('fc-lang', lang); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  setLang(root.getAttribute('data-lang') || 'en');
+  // Nav hairline once the page scrolls
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  // Scroll reveals
+  var targets = document.querySelectorAll('.reveal, .stagger, .ring');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (t) { io.observe(t); });
+  } else {
+    targets.forEach(function (t) { t.classList.add('in'); });
+  }
+  // Floating pills land after the phone
+  var pills = document.querySelectorAll('.pill');
+  setTimeout(function () { pills.forEach(function (p) { p.classList.add('on'); }); }, reduce ? 0 : 1300);
+  // Shopping list: tick items one by one, then start over
+  var list = document.querySelector('.checks');
+  if (list && !reduce) {
+    var items = list.querySelectorAll('li');
+    var i = 0;
+    setInterval(function () {
+      if (i < items.length) { items[i].classList.add('done'); i++; }
+      else { items.forEach(function (li) { li.classList.remove('done'); }); i = 0; }
+    }, 1400);
+  }
+  // Table of contents: highlight the section in view
+  var links = document.querySelectorAll('.toc a');
+  if (links.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var active = byId[e.target.id];
+        if (!active) return;
+        links.forEach(function (a) { a.classList.toggle('active', a === active); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.prose article[id]').forEach(function (s) { spy.observe(s); });
+  }
+})();
+import { BricolageGrotesque_600SemiBold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque';
+import { Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, useFonts } from '@expo-google-fonts/figtree';
+import { createNavigationContainerRef, DarkTheme, DefaultTheme, InitialState, LinkingOptions, NavigationContainer } from '@react-navigation/native';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Appearance, StyleSheet, useColorScheme } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import Animated, { FadeOut } from 'react-native-reanimated';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { LaunchAnimation } from './src/components/LaunchAnimation';
+import { NudgeHost } from './src/components/NudgeHost';
+import { RootNavigator } from './src/navigation/RootNavigator';
+import { RootParams } from './src/navigation/types';
+import { AppProvider, useApp } from './src/store/AppStore';
+import { TipsProvider } from './src/store/Tips';
+import { applyScheme, C, PALETTES, Scheme } from './src/theme/tokens';
+SplashScreen.preventAutoHideAsync().catch(() => undefined);
+const navRef = createNavigationContainerRef<RootParams>();
+// unistats://profile, unistats://tools/grad, unistats://legal/privacy ...
+const linking: LinkingOptions<RootParams> = {
+    prefixes: ['unistats://'],
+    config: {
+        screens: {
+            Intro: 'intro',
+            Level: 'level',
+            University: 'university',
+            Rules: 'setup/rules',
+            Ready: 'ready',
+            Tabs: { screens: { Home: 'home', Transcript: 'transcript', Tools: 'tools', Profile: 'profile' } },
+            AddExam: 'add',
+            ExamDetail: 'exam/:examId',
+            ImportPdf: 'import',
+            GradSim: 'tools/grad',
+            Needed: 'tools/needed',
+            WhatIf: 'tools/whatif',
+            HowCalc: 'tools/how',
+            RulesEdit: 'rules',
+            Legal: 'legal/:doc',
+            Support: 'support',
+        },
+    },
+};
+const HOME_STATE: InitialState = { routes: [{ name: 'Tabs', state: { routes: [{ name: 'Home' }] } }] };
+const navTheme = (s: Scheme) => {
+    const base = s === 'dark' ? DarkTheme : DefaultTheme;
+    return { ...base, colors: { ...base.colors, background: C.fog, primary: C.violet, card: C.fog, text: C.text } };
+};
+const Root = () => {
+    const { state } = useApp();
+    const system = useColorScheme();
+    const [fontsLoaded] = useFonts({
+        BricolageGrotesque_600SemiBold,
+        BricolageGrotesque_800ExtraBold,
+        Figtree_400Regular,
+        Figtree_500Medium,
+        Figtree_600SemiBold,
+        Figtree_700Bold,
+    });
+    const ready = fontsLoaded && state.hydrated;
+    const [launching, setLaunching] = useState(true);
+    // Palette is swapped during render, before any child reads `C`.
+    const scheme: Scheme = state.theme === 'system' ? (system === 'dark' ? 'dark' : 'light') : state.theme;
+    applyScheme(scheme);
+    // Native pickers and alerts follow the in-app choice.
+    useEffect(() => {
+        Appearance.setColorScheme(state.theme === 'system' ? null : state.theme);
+    }, [state.theme]);
+    useEffect(() => {
+        SystemUI.setBackgroundColorAsync(PALETTES[scheme].fog).catch(() => undefined);
+    }, [scheme]);
+// Native modules replaced with in-memory fakes so app logic can run under Jest.
+jest.mock('@react-native-async-storage/async-storage', () =>
+    require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+jest.mock('expo-localization', () => ({
+    getLocales: () => [{ languageCode: 'it', languageTag: 'it-IT', regionCode: 'IT' }],
+}));
+// lucide ships ES modules (.mjs) that Jest does not transform: every icon becomes an empty view.
+jest.mock('lucide-react-native', () => {
+    const { View } = require('react-native');
+    const React = require('react');
+    const Icon = (props: object) => React.createElement(View, props);
+    return new Proxy({}, { get: (_t, name) => (name === '__esModule' ? true : Icon) });
+});
+jest.mock('expo-store-review', () => ({
+    hasAction: jest.fn(async () => true),
+    requestReview: jest.fn(async () => undefined),
+}));
+const vscode = require('vscode');
+/**
+ * DualCode VS Code Extension v1.0
+ * Provides syntax highlighting and language support for DualCode files
+ */
+/**
+ * Activate the extension
+ * Called when the extension is loaded
+ */
+function activate(context) {
+    console.log('DualCode extension is now active!');
+    // Show welcome message
+    vscode.window.showInformationMessage('🇮🇹🇬🇧 Welcome to DualCode v1.0!');
+    // Optional: Add command to show language info
+    let disposable = vscode.commands.registerCommand('dualcode.getInfo', function() {
+        vscode.window.showInformationMessage(
+            'DualCode v1.0 - Bilingual Educational Programming Language\n' +
+            'Use .dual extension for DualCode files\n' +
+            'Run "dual --help" for CLI usage'
+        );
+    });
+    context.subscriptions.push(disposable);
+}
+/**
+ * Deactivate the extension
+ */
+function deactivate() {
+    console.log('DualCode extension deactivated');
+}
+module.exports = {
+    activate,
+    deactivate
+};
+"""
+DualCode Main Entry Point
+Interprete DualCode con supporto per file e REPL.
+Pipeline completa:
+  Lexer → Parser → TypeChecker → Interpreter
+"""
+import sys
+import os
+from pathlib import Path
+# Add src to path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lexer import Lexer, LexerError
+from parser import Parser, ParseError
+from type_checker import DualCodeTypeChecker, TypeEnvironment
+from interpreter import Interpreter, RuntimeError as DualCodeRuntimeError
+from tokens import Token, TokenType
+class DualCode:
+    """Classe principale per l'interprete DualCode"""
+    def __init__(self):
+        self.had_error = False
+        self.had_runtime_error = False
+    def run_file(self, filepath: str):
+        """Esegue un file DualCode"""
+        try:
+            with open(filepath, 'r', encoding='utf-8') as f:
+                source = f.read()
+            self.run(source)
+            # Exit code appropriato
+            if self.had_error:
+                sys.exit(65)
+            if self.had_runtime_error:
+                sys.exit(70)
+        except FileNotFoundError:
+            print(f"Errore: File '{filepath}' non trovato")
+            sys.exit(66)
+        except Exception as e:
+            print(f"Errore: {e}")
+            sys.exit(1)
+    def run_repl(self):
+        """Avvia REPL interattivo"""
+        print("🇮🇹🇬🇧 DualCode v1.0 - Interactive REPL")
+        print("Linguaggio imperativo bilingue con type checking statico")
+        print("Digita 'exit' o 'esci' per uscire")
+        print("=" * 60)
+        interpreter = Interpreter()
+        while True:
+            try:
+                line = input(">>> ")
+                if line.strip() in ('exit', 'esci', 'quit'):
+                    print("Arrivederci! 👋")
+                    break
+                if not line.strip():
+                    continue
+                # Esegui il codice
+                self.run(line, interpreter)
+            except KeyboardInterrupt:
+                print("\nInterrotto.")
+                break
+            except EOFError:
+                break
+    def run(self, source: str, interpreter: Interpreter = None):

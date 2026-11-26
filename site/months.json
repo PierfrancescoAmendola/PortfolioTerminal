@@ -1,0 +1,210 @@
+{
+ "from": "2026-01-01",
+ "to": "2026-11-26",
+ "fetchedAt": "2026-11-26T15:29:42.954Z",
+ "scope": "GitHub-attributed public commit contributions per repository and month",
+ "months": [
+  {
+   "month": "2026-01",
+   "top": [
+    {
+     "repo": "PierfrancescoAmendola",
+     "owner": "PierfrancescoAmendola",
+     "commits": 28
+    },
+    {
+     "repo": "AuleStudioApp",
+     "owner": "PierfrancescoAmendola",
+     "commits": 9
+    },
+    {
+     "repo": "Progetto-Laboratorio-di-Sistemi-Operatovi",
+     "owner": "PierfrancescoAmendola",
+     "commits": 9
+    },
+    {
+     "repo": "CyberOrbit",
+     "owner": "PierfrancescoAmendola",
+     "commits": 1
+    },
+    {
+     "repo": "erly-sartoria",
+     "owner": "PierfrancescoAmendola",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-02",
+   "top": [
+    {
+     "repo": "AuleStudioApp",
+     "owner": "PierfrancescoAmendola",
+     "commits": 19
+    },
+    {
+     "repo": "Progetto-Laboratorio-di-Sistemi-Operatovi",
+     "owner": "PierfrancescoAmendola",
+     "commits": 18
+    },
+    {
+     "repo": "Linguaggio_DualCode_PACode",
+     "owner": "PierfrancescoAmendola",
+     "commits": 2
+    },
+    {
+     "repo": "Script_di_pulizia_MacOs",
+     "owner": "PierfrancescoAmendola",
+     "commits": 1
+    },
+    {
+     "repo": "PierfrancescoAmendola",
+     "owner": "PierfrancescoAmendola",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-03",
+   "top": [
+    {
+     "repo": "PierfrancescoAmendola",
+     "owner": "PierfrancescoAmendola",
+     "commits": 21
+    },
+    {
+     "repo": "AuleStudioApp",
+     "owner": "PierfrancescoAmendola",
+     "commits": 13
+    },
+    {
+     "repo": "ParticleSimulator",
+     "owner": "PierfrancescoAmendola",
+     "commits": 3
+    },
+    {
+     "repo": "ImageManipulation",
+     "owner": "PierfrancescoAmendola",
+     "commits": 2
+    },
+    {
+     "repo": "AppGuardaroba",
+     "owner": "PierfrancescoAmendola",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-04",
+   "top": [
+    {
+     "repo": "ParticleSimulator",
+     "owner": "PierfrancescoAmendola",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-05",
+   "top": []
+  },
+  {
+   "month": "2026-06",
+   "top": [
+    {
+     "repo": "Converto",
+     "owner": "PierfrancescoAmendola",
+     "commits": 7
+    },
+    {
+     "repo": "Progetto-TecWeb-Angular",
+     "owner": "PierfrancescoAmendola",
+     "commits": 6
+    },
+    {
+     "repo": "PierfrancescoAmendola",
+     "owner": "PierfrancescoAmendola",
+     "commits": 2
+    }
+   ]
+  },
+  {
+   "month": "2026-07",
+   "top": []
+  },
+  {
+   "month": "2026-08",
+   "top": [
+    {
+     "repo": "Prova",
+     "owner": "PierfrancescoAmendola",
+     "commits": 1
+    }
+   ]
+  },
+  {
+   "month": "2026-09",
+   "top": []
+  },
+  {
+   "month": "2026-10",
+   "top": [
+    {
+     "repo": "FreshCheck",
+     "owner": "PierfrancescoAmendola",
+     "commits": 19
+    },
+    {
+     "repo": "UniStats",
+     "owner": "PierfrancescoAmendola",
+     "commits": 13
+    },
+    {
+     "repo": "AmendolaStudios",
+     "owner": "PierfrancescoAmendola",
+     "commits": 6
+    },
+    {
+     "repo": "MacDeepClean",
+     "owner": "PierfrancescoAmendola",
+     "commits": 2
+    },
+    {
+     "repo": "PierfrancescoAmendola",
+     "owner": "PierfrancescoAmendola",
+     "commits": 2
+    }
+   ]
+  },
+  {
+   "month": "2026-11",
+   "top": [
+    {
+     "repo": "Movi",
+     "owner": "GritHat",
+     "commits": 41
+    },
+    {
+     "repo": "SitoGyre",
+     "owner": "PierfrancescoAmendola",
+     "commits": 5
+    },
+    {
+     "repo": "abakode",
+     "owner": "PierfrancescoAmendola",
+     "commits": 4
+    },
+    {
+     "repo": "FreshCheck",
+     "owner": "PierfrancescoAmendola",
+     "commits": 4
+    },
+    {
+     "repo": "SitoImperoRomano",
+     "owner": "PierfrancescoAmendola",
+     "commits": 1
+    }
+   ]
+  }
+ ]
+}
